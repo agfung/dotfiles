@@ -9,6 +9,10 @@ if ! command -v mise >/dev/null 2>&1; then
   curl -qfsSL https://mise.run | sh
 fi
 
+{{ if lookPath "exeuntu" -}}
+mise use --global {{ range .packages.exeuntu_mise }}{{ . | quote }} {{ end }}
+
+{{ end -}}
 if [[ ! -d "$HOME/.zim" ]]; then
   export ZIM_HOME="$HOME/.zim"
   mkdir -p "$ZIM_HOME"

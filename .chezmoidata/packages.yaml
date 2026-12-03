@@ -55,6 +55,14 @@ packages:
     # zellij isn't in debian repos, install manually: bash <(curl -qL https://zellij.dev/launch)
     # zimfw isn't in debian repos, installed via script
 
+  # exeuntu's APT repos lack these tools or ship fzf without --zsh.
+  exeuntu_mise:
+    - atuin
+    - difftastic
+    - fzf
+    - starship
+    - xh
+
   darwin:
     - bottom
     - mise

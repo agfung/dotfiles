@@ -2,7 +2,8 @@
 # vim: set ft=sh ts=2 sw=2 et:
 set -euo pipefail
 
-COMMON_PKGS=({{ range .packages.common }}{{ . | quote }} {{ end }})
+{{ $exeuntu := lookPath "exeuntu" -}}
+COMMON_PKGS=({{ range .packages.common }}{{ if not (and $exeuntu (has . $.packages.exeuntu_mise)) }}{{ . | quote }} {{ end }}{{ end }})
 ARCH_PKGS=({{ range .packages.arch }}{{ . | quote }} {{ end }})
 DEBIAN_PKGS=({{ range .packages.debian }}{{ . | quote }} {{ end }})
 MAC_PKGS=({{ range .packages.darwin }}{{ . | quote }} {{ end }})
